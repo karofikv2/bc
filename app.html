@@ -790,7 +790,7 @@ function buildPen(reports,pen,appr,mo){
     var apr=appr[r.id]||{};
     var items=[];
     reports.filter(function(x){return x.rep===r.id;}).forEach(function(rp){
-      var p=autoPts(rp); if(p)items.push({date:rp.date,pts:p,reason:autoLabel(p),type:'auto'});
+      var p=apr[rp.date]?0:autoPts(rp); /* ngày ASM đã duyệt miễn: không phạt gửi muộn */ if(p)items.push({date:rp.date,pts:p,reason:autoLabel(p),type:'auto'});
     });
     due.filter(function(d){return !reports.some(function(x){return x.rep===r.id&&x.date===d;})&&!apr[d];})
       .forEach(function(d){items.push({date:d,pts:10,reason:'Không báo cáo',type:'auto'});});
